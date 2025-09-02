@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <script>
+    function validate() {
+      var username = document.getElementById("username").value;
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("confirm-password").value;
+      var phone = document.getElementById("phone").value;
+      var email = document.getElementById("email").value;
+
+      // Regex patterns
+      var usernamePattern = /^[a-zA-Z][a-zA-Z0-9]{5,14}$/;  // starts with letter, 6–15 chars
+      var passwordPattern = /^[a-zA-Z0-9@#*]{8,15}$/;       // 8–15 chars, allowed @,#,*
+      var phonePattern = /^[6789][0-9]{9}$/;                // 10 digits, starts with 6,7,8,9
+
+      if (!usernamePattern.test(username)) {
+        alert("Enter a valid username (start with letter, 6-15 chars).");
+        return false;
+      }
+      if (!passwordPattern.test(password)) {
+        alert("Password must be 8-15 chars (letters, numbers, @,#,*).");
+        return false;
+      }
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return false;
+      }
+      if (!phonePattern.test(phone)) {
+        alert("Enter a valid 10-digit phone number starting with 6/7/8/9.");
+        return false;
+      }
+      if (email.trim() === "") {
+        alert("Email is required.");
+        return false;
+      }
+      return true;  // ✅ allow form submission if all checks pass
+    }
+  </script>
+</head>
+<body>
+  <h2>Registration Form</h2>
+  <form method="POST" onsubmit="return validate()">
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" name="username" required><br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password" required><br><br>
+
+    <label for="confirm-password">Confirm Password:</label><br>
+    <input type="password" id="confirm-password" name="confirm-password" required><br><br>
+
+    <label for="phone">Phone Number:</label><br>
+    <input type="tel" id="phone" name="phone" required><br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="address">Address:</label><br>
+    <textarea id="address" name="address" rows="3" required></textarea><br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Form</title>
+</head>
+<body>
+  <h2>Feedback Form</h2>
+
+  <form>
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" name="username" required minlength="3"><br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="phone">Phone Number:</label><br>
+    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit number"><br><br>
+
+    <label for="q1">How satisfied are you with our service?</label><br>
+    <select id="q1" name="q1" required>
+      <option value="">--Select--</option>
+      <option value="very_satisfied">Very Satisfied</option>
+      <option value="satisfied">Satisfied</option>
+      <option value="neutral">Neutral</option>
+      <option value="dissatisfied">Dissatisfied</option>
+      <option value="very_dissatisfied">Very Dissatisfied</option>
+    </select><br><br>
+
+    <label for="q2">Any suggestions for improvement?</label><br>
+    <textarea id="q2" name="q2" rows="3" required></textarea><br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>
